@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Weiche {% if t.TurnoutId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/turnouts?return_to={{ request.url.path }}">Import Weichen</a>
+  <a class="button" href="/turnouts/new">Neuen Eintrag hinzufügen</a>
+{% if t.TurnoutId %}
+  <a class="button" href="/print/turnouts/{{ t.TurnoutId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/turnouts">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/turnouts/save" class="form">
+  <input type="hidden" name="turnout_id" value="{{ t.TurnoutId if t.TurnoutId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>TurnoutCode</label>
+      <input name="turnout_code" value="{{ t.TurnoutCode }}" placeholder="z.B. W01" required>
+
+      <label>Name</label>
+      <input name="turnout_name" value="{{ t.TurnoutName }}" placeholder="z.B. Einfahrt links">
+
+      <label>Terminals (comma-separated)</label>
+      <input name="terminals" value="{{ t.Terminals }}" placeholder="A,B,COMMON">
+
+      <div class="hint">
+        Standard: A,B,COMMON (zwei Spulen + gemeinsamer Rückleiter).
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/turnouts">Zurück</a>
+  </div>
+</form>
+{% endblock %}

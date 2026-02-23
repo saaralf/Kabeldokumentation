@@ -1,0 +1,22 @@
+{% extends "print_base.html" %}
+{% block content %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kabel</th><th>Farbe</th><th>Decoder</th><th>Pin</th><th>Endpoint</th><th>Notiz</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for c in items %}
+    <tr>
+      <td>{{ c.CableNo }}</td>
+      <td>{{ c.Color }}</td>
+      <td>{{ c.SelectrixAddress }} {{ c.DecoderName }}</td>
+      <td>{{ c.PinNo }} {{ c.PinRole }}</td>
+      <td>{{ c.EndpointKind }} {{ c.EndpointLabel }}</td>
+      <td>{{ c.Note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

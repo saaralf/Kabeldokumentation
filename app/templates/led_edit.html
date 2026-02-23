@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>LED {% if l.LedId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/leds?return_to={{ request.url.path }}">Import LEDs</a>
+  <a class="button" href="/leds/new">Neuen Eintrag hinzufügen</a>
+{% if l.LedId %}
+  <a class="button" href="/print/leds/{{ l.LedId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/leds">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/leds/save" class="form">
+  <input type="hidden" name="led_id" value="{{ l.LedId if l.LedId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>LedCode</label>
+      <input name="led_code" value="{{ l.LedCode }}" placeholder="z.B. LED01" required>
+
+      <label>Name</label>
+      <input name="led_name" value="{{ l.LedName }}" placeholder="z.B. Hausbeleuchtung 1">
+
+      <label>Terminals (comma-separated)</label>
+      <input name="terminals" value="{{ l.Terminals }}" placeholder="OUT,COMMON">
+
+      <div class="hint">
+        Standard: OUT,COMMON (geschalteter Draht + gemeinsamer Rückleiter).
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/leds">Zurück</a>
+  </div>
+</form>
+{% endblock %}

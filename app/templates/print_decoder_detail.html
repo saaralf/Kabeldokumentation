@@ -1,0 +1,25 @@
+{% extends "print_base.html" %}
+{% block content %}
+<h2>Decoder</h2>
+<table class="table">
+  <tbody>
+    <tr><th>Typ</th><td>{{ d.DecoderKind }}</td></tr>
+    <tr><th>Selectrix Adresse</th><td>{{ d.SelectrixAddress }}</td></tr>
+    <tr><th>Kanäle</th><td>{{ d.ChannelCount }}</td></tr>
+    <tr><th>Name</th><td>{{ d.Name }}</td></tr>
+    <tr><th>HerstellerId</th><td>{{ d.ManufacturerId }}</td></tr>
+  </tbody>
+</table>
+
+{% if pins and pins|length>0 %}
+<h2>Pins</h2>
+<table class="table">
+  <thead><tr><th>Pin</th><th>Rolle</th></tr></thead>
+  <tbody>
+    {% for p in pins %}
+      <tr><td>{{ p.PinNo }}</td><td>{{ p.PinRole }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

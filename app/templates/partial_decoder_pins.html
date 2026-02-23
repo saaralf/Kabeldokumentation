@@ -1,0 +1,9 @@
+<option value="">— wählen —</option>
+{% if pins|length == 0 %}
+  <option value="">(Keine Pins gefunden – DecoderPin-Tabelle leer?)</option>
+{% endif %}
+{% for p in pins %}
+  <option value="{{ p.PinNo }}" {{ "selected" if cable.DecoderPinNo==p.PinNo else "" }}>
+    Pin {{ p.PinNo }} ({{ p.PinRole }}) {{ p.Label }}
+  </option>
+{% endfor %}

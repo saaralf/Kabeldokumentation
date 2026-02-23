@@ -1,0 +1,22 @@
+{% extends "print_base.html" %}
+{% block content %}
+<h2>Weiche</h2>
+<table class="table">
+  <tbody>
+    <tr><th>Code</th><td>{{ t.TurnoutCode }}</td></tr>
+    <tr><th>Name</th><td>{{ t.TurnoutName }}</td></tr>
+  </tbody>
+</table>
+
+{% if terminals and terminals|length>0 %}
+<h2>Terminals</h2>
+<table class="table">
+  <thead><tr><th>TerminalRole</th></tr></thead>
+  <tbody>
+    {% for x in terminals %}
+      <tr><td>{{ x.TerminalRole }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

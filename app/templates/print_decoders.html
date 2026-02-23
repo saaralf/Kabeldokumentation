@@ -1,0 +1,17 @@
+{% extends "print_base.html" %}
+{% block content %}
+<table class="table">
+  <thead><tr><th>Typ</th><th>Adresse</th><th>Kanäle</th><th>Name</th><th>Hersteller</th></tr></thead>
+  <tbody>
+  {% for d in items %}
+    <tr>
+      <td>{{ d.DecoderKind }}</td>
+      <td>{{ d.SelectrixAddress }}</td>
+      <td>{{ d.ChannelCount }}</td>
+      <td>{{ d.Name }}</td>
+      <td>{{ d.ManufacturerName }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

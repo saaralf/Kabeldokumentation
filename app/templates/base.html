@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title if title else "Rail Cable UI" }}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">Rail Cable UI (Localhost)</div>
+      <nav class="nav">
+        <a href="/cables">Kabel</a>
+        <a href="/decoders">Decoder</a>
+        <a href="/manufacturers">Hersteller</a>
+        <a href="/tracks">Gleise</a>
+        <a href="/blocks">Blocks</a>
+        <a href="/turnouts">Weichen</a>
+        <a href="/routes">Weichenstrassen</a>
+        <a href="/leds">LEDs</a>
+        <a href="/signals">Signale</a>
+      </nav>
+    </header>
+    
+    {% set msg = request.query_params.get('msg') %}
+    {% if msg %}
+      <div class="alert">{{ msg }}</div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

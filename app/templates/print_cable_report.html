@@ -1,0 +1,36 @@
+{% extends "print_base.html" %}
+{% block content %}
+<h2>Übersicht (aus Sicht der Kabel)</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kabel</th><th>Farbe</th><th>Decoder</th><th>Pin</th><th>Endpoint</th><th>Status</th><th>Notiz</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.CableNo }}</td>
+      <td>{{ r.Color }}</td>
+      <td>{{ r.DecoderLabel }}</td>
+      <td>{{ r.PinLabel }}</td>
+      <td>{{ r.EndpointLabel }}</td>
+      <td>{{ r.Status }}</td>
+      <td>{{ r.Note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if open_rows and open_rows|length>0 %}
+<h2>Offen / unvollständig ({{ open_rows|length }})</h2>
+<table class="table">
+  <thead><tr><th>Kabel</th><th>Fehlt</th><th>Notiz</th></tr></thead>
+  <tbody>
+  {% for r in open_rows %}
+    <tr><td>{{ r.CableNo }}</td><td>{{ r.Missing }}</td><td>{{ r.Note }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Decoder</h1>
+
+<form method="get" action="/decoders" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: Name, SX, Kind, Hersteller">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/decoders/new">+ Neu</a>
+  <a class="button" href="/print/decoders">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>SX</th>
+      <th>Name</th>
+      <th>Hersteller</th>
+      <th>Channels</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in rows %}
+    <tr>
+      <td><a href="/decoders/{{ d.DecoderId }}">{{ d.DecoderKind }}</a></td>
+      <td>{{ d.SelectrixAddress }}</td>
+      <td>{{ d.Name }}</td>
+      <td>
+        {% if d.ManufacturerCode %}
+          {{ d.ManufacturerCode }} – {{ d.ManufacturerName }}
+        {% else %} — {% endif %}
+      </td>
+      <td>{{ d.ChannelCount }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

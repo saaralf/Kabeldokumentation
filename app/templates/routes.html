@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Weichenstrassen</h1>
+
+<form method="get" action="/routes" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: RouteCode/Name/Block">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/routes/new">+ Neu</a>
+  <a class="button" href="/print/routes">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead><tr><th>Code</th><th>Name</th><th>Von</th><th>Nach</th><th>Notiz</th><th>Aktion</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="/routes/{{ r.RouteId }}">{{ r.RouteCode }}</a></td>
+      <td>{{ r.RouteName }}</td>
+      <td>{{ r.FromBlockCode }}</td>
+      <td>{{ r.ToBlockCode }}</td>
+      <td>{{ r.Note }}</td>
+      <td><a href="/routes/{{ r.RouteId }}">Bearbeiten</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

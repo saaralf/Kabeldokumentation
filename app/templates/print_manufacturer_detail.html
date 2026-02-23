@@ -1,0 +1,25 @@
+{% extends "print_base.html" %}
+{% block content %}
+<h2>Hersteller</h2>
+<table class="table">
+  <tbody>
+    <tr><th>Code</th><td>{{ m.ManufacturerCode }}</td></tr>
+    <tr><th>Name</th><td>{{ m.ManufacturerName }}</td></tr>
+    <tr><th>Produkt</th><td>{{ m.ProductDesignation }}</td></tr>
+    <tr><th>Website</th><td>{{ m.Website }}</td></tr>
+    <tr><th>Notiz</th><td>{{ m.Note }}</td></tr>
+  </tbody>
+</table>
+
+{% if decoders and decoders|length>0 %}
+<h2>Decoder ({{ decoders|length }})</h2>
+<table class="table">
+  <thead><tr><th>Typ</th><th>Adresse</th><th>Kanäle</th><th>Name</th></tr></thead>
+  <tbody>
+    {% for d in decoders %}
+      <tr><td>{{ d.DecoderKind }}</td><td>{{ d.SelectrixAddress }}</td><td>{{ d.ChannelCount }}</td><td>{{ d.Name }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

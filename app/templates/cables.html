@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Kabelübersicht</h1>
+
+<form method="get" action="/cables" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: CableNo, SX, Pin, Block/Weiche/LED/Signal, Note">
+  <select name="status">
+    <option value="all" {{ "selected" if status=="all" else "" }}>Alle</option>
+    <option value="incomplete" {{ "selected" if status=="open" else "" }}>Offen</option>
+    <option value="complete" {{ "selected" if status=="complete" else "" }}>Vollständig</option>
+  </select>
+  <button type="submit">Filtern</button>
+  <a class="button" href="/cables/new">+ Neu</a>
+  <a class="button" href="/print/cables?q={ q }&status={ status }">Druckansicht</a>
+  <a class="button" href="/print/cable-report">Druck Kabel-Report</a>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>CableNo</th>
+      <th>Farbe</th>
+      <th>Decoder</th>
+      <th>Endpoint</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="/cables/{{ r.CableNo }}">{{ r.CableNo }}</a></td>
+      <td>{{ r.Color }}</td>
+      <td>
+        {% if r.SelectrixAddress %}
+          {{ r.DecoderKind }} {{ r.DecoderName }} (SX {{ r.SelectrixAddress }}) Pin {{ r.PinNo }} {{ r.PinRole }}
+        {% else %} — {% endif %}
+      </td>
+      <td>
+        {% if r.EndpointKind %}
+          {{ r.EndpointKind }} {{ r.EndpointLabel }}
+        {% else %} — {% endif %}
+      </td>
+      <td>
+        {% if r.IsComplete %}<span class="badge ok">OK</span>
+        {% else %}<span class="badge warn">OFFEN</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

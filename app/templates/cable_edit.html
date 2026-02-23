@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if mode=='new' %}Neues Kabel{% else %}Kabel {{ cable.CableNo }} bearbeiten{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/cables?return_to={{ request.url.path }}">Import Kabel</a>
+  <a class="button" href="/cables/new">Neuen Eintrag hinzufügen</a>
+{% if mode!='new' and cable.CableNo %}
+  <a class="button" href="/print/cables/{{ cable.CableNo }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/cables">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/cables/save" class="form">
+  <div class="grid">
+
+    <div class="card">
+      <h2>Kabel</h2>
+      <label>CableNo</label>
+      <input name="cable_no" type="number" min="1" value="{{ cable.CableNo or '' }}" {% if mode!="new" %}readonly{% endif %} >
+
+      <label>Farbe</label>
+      <select name="color" >
+        <option value="RED" {{ "selected" if cable.Color=="RED" else "" }}>RED</option>
+        <option value="BLUE" {{ "selected" if cable.Color=="BLUE" else "" }}>BLUE</option>
+      </select>
+
+      <label>Notiz</label>
+      <input name="note" value="{{ cable.Note }}">
+    </div>
+
+    <div class="card">
+      <h2>Decoder-Seite</h2>
+
+      <label>Decoder (Selectrix)</label>
+      <select name="decoder_address"
+              hx-get="/partials/decoder-pins"
+              hx-target="#pin-options"
+              hx-trigger="change">
+<option value="">— wählen —</option>
+        {% for d in decoders %}
+          <option value="{{ d.SelectrixAddress }}"
+                  {{ "selected" if cable.DecoderAddress==d.SelectrixAddress else "" }}>
+            {{ d.DecoderKind }} {{ d.Name }} (SX {{ d.SelectrixAddress }}) – {{ d.ChannelCount }} CH
+          </option>
+        {% endfor %}
+      </select>
+
+      <label>Pin</label>
+      <select name="decoder_pin_no" id="pin-options">
+        {% include "partial_decoder_pins.html" with context %}
+      </select>
+
+      <div class="hint">
+        <a href="/decoders/new">+ Decoder hinzufügen</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Feld-Seite (Endpoint)</h2>
+      <div class="hint">
+        <a href="/blocks/new">+ Block anlegen</a> · 
+        <a href="/turnouts/new">+ Weiche anlegen</a> · 
+        <a href="/leds/new">+ LED anlegen</a> · 
+        <a href="/signals/new">+ Signal anlegen</a>
+      </div>
+
+      <label>Typ</label>
+      <select name="endpoint_kind"
+              hx-get="/partials/endpoint-options"
+              hx-target="#endpoint-options"
+              hx-include="[name='endpoint_kind']"
+              >
+        <option value="TRACK" {{ "selected" if endpoint_kind=="TRACK" else "" }}>TRACK</option>
+        <option value="TURNOUT" {{ "selected" if endpoint_kind=="TURNOUT" else "" }}>TURNOUT</option>
+        <option value="LED" {{ "selected" if endpoint_kind=="LED" else "" }}>LED</option>
+        <option value="SIGNAL" {{ "selected" if endpoint_kind=="SIGNAL" else "" }}>SIGNAL</option>
+      </select>
+
+      <label>Terminal</label>
+      <select name="endpoint_terminal_id" id="endpoint-options" >
+        {% include "partial_endpoint_options.html" with context %}
+      </select>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/cables">Zurück</a>
+  </div>
+</form>
+{% endblock %}

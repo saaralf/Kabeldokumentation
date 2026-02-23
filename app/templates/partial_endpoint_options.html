@@ -1,0 +1,14 @@
+<option value="">— wählen —</option>
+{% if endpoint_options is defined %}
+  {% for o in endpoint_options %}
+    <option value="{{ o.id }}"
+            {{ "selected" if cable.EndpointTerminalId==o.id else "" }}>
+      {{ o.label }}
+    </option>
+  {% endfor %}
+{% endif %}
+{% if options is defined %}
+  {% for o in options %}
+    <option value="{{ o.id }}">{{ o.label }}</option>
+  {% endfor %}
+{% endif %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Weichenstrasse {% if r.RouteId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/routes?return_to={{ request.url.path }}">Import Weichenstrassen</a>
+  <a class="button" href="/routes/new">Neuen Eintrag hinzufügen</a>
+{% if r.RouteId %}
+  <a class="button" href="/print/routes/{{ r.RouteId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/routes">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/routes/save" class="form">
+  <input type="hidden" name="route_id" value="{{ r.RouteId if r.RouteId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>RouteCode</label>
+      <input name="route_code" value="{{ r.RouteCode }}" placeholder="z.B. R01" required>
+
+      <label>Name</label>
+      <input name="route_name" value="{{ r.RouteName }}" placeholder="z.B. Einfahrt Bahnhof">
+
+      <label>Von Block</label>
+      <select name="from_block_id">
+        {% for b in blocks %}
+          <option value="{{ b.id }}" {% if r.FromBlockId and (b.id|int)==(r.FromBlockId|int) %}selected{% endif %}>{{ b.label }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Nach Block</label>
+      <select name="to_block_id">
+        {% for b in blocks %}
+          <option value="{{ b.id }}" {% if r.ToBlockId and (b.id|int)==(r.ToBlockId|int) %}selected{% endif %}>{{ b.label }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Notiz</label>
+      <textarea name="note" rows="3" placeholder="optional">{{ r.Note }}</textarea>
+    </div>
+
+    <div class="card">
+      <h2>Weichen (Reihenfolge)</h2>
+      <div class="hint">
+        Pro Zeile eine Weiche: <code>W01=STRAIGHT</code> oder <code>W01=DIVERGING</code>.
+        Alternativ gehen auch <code>W01 STRAIGHT</code> oder <code>W01,STRAIGHT</code>.
+      </div>
+      <textarea name="turnouts_text" rows="10" placeholder="W01=STRAIGHT&#10;W02=DIVERGING">{{ r.TurnoutsText }}</textarea>
+      <div class="hint">Weichen müssen vorher unter <a href="/turnouts">Weichen</a> angelegt sein.</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/routes">Zurück</a>
+  </div>
+</form>
+{% endblock %}

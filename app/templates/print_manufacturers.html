@@ -1,0 +1,17 @@
+{% extends "print_base.html" %}
+{% block content %}
+<table class="table">
+  <thead><tr><th>Code</th><th>Name</th><th>Produkt</th><th>Website</th><th>Notiz</th></tr></thead>
+  <tbody>
+  {% for m in items %}
+    <tr>
+      <td>{{ m.ManufacturerCode }}</td>
+      <td>{{ m.ManufacturerName }}</td>
+      <td>{{ m.ProductDesignation }}</td>
+      <td>{{ m.Website }}</td>
+      <td>{{ m.Note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

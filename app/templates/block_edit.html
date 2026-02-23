@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Block {% if b.BlockId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/blocks?return_to={{ request.url.path }}">Import Blöcke</a>
+  <a class="button" href="/blocks/new">Neuen Eintrag hinzufügen</a>
+{% if b.BlockId %}
+  <a class="button" href="/print/blocks/{{ b.BlockId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/blocks">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/blocks/save" class="form">
+  <input type="hidden" name="block_id" value="{{ b.BlockId if b.BlockId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>BlockCode</label>
+      <input name="block_code" value="{{ b.BlockCode }}" placeholder="z.B. B01" required>
+
+      <label>Name</label>
+      <input name="block_name" value="{{ b.BlockName }}" placeholder="z.B. Bahnhof West">
+
+<label>Gleis</label>
+<select name="track_id">
+  {% for t in tracks %}
+    <option value="{{ t.id }}" {% if b.TrackId and (t.id|int) == (b.TrackId|int) %}selected{% endif %}>{{ t.label }}</option>
+  {% endfor %}
+</select>
+
+<label>Gleis-Position</label>
+<input name="track_pos" type="number" min="1" value="{{ b.TrackPos }}" placeholder="z.B. 10">
+
+<label>Weichen (Codes, CSV)</label>
+<input name="turnout_codes" value="{{ b.TurnoutCodes }}" placeholder="z.B. W01,W02,W10">
+<div class="hint">Weichen müssen vorher unter <a href="/turnouts">Weichen</a> angelegt sein.</div>
+
+
+      <label>Bremstecken</label>
+      <label><input type="checkbox" name="brake_left" {% if b.BrakeLeft %}checked{% endif %}> BRAKE_L</label>
+      <label><input type="checkbox" name="brake_right" {% if b.BrakeRight %}checked{% endif %}> BRAKE_R</label>
+
+      <div class="hint">
+        Beim Speichern werden TrackSections/Terminals automatisch erzeugt:
+        <ul>
+          <li>MAIN immer</li>
+          <li>BRAKE_L / BRAKE_R optional</li>
+          <li>Terminals je Section: RED + BLUE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/blocks">Zurück</a>
+  </div>
+</form>
+{% endblock %}

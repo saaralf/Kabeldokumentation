@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+  <style>
+    body { max-width: 1100px; margin: 0 auto; padding: 18px; }
+    .topbar { display:flex; justify-content: space-between; align-items:center; gap: 12px; }
+    .topbar .buttons { display:flex; gap: 8px; flex-wrap: wrap; }
+    .muted { opacity:.7; }
+    @media print {
+      .no-print { display:none !important; }
+      body { padding: 0; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div>
+      <h1 style="margin:0">{{ header }}</h1>
+      {% if subtitle %}<div class="muted">{{ subtitle }}</div>{% endif %}
+    </div>
+    <div class="buttons">
+      <button class="button" onclick="window.print()">Drucken</button>
+      <a class="button" href="{{ back_href }}">Zurück</a>
+    </div>
+  </div>
+
+  <div class="print-body">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

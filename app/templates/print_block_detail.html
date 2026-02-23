@@ -1,0 +1,36 @@
+{% extends "print_base.html" %}
+{% block content %}
+<h2>Block</h2>
+<table class="table">
+  <tbody>
+    <tr><th>Code</th><td>{{ b.BlockCode }}</td></tr>
+    <tr><th>Name</th><td>{{ b.BlockName }}</td></tr>
+    <tr><th>Gleis</th><td>{{ track_label }}</td></tr>
+    <tr><th>Position</th><td>{{ b.TrackPos }}</td></tr>
+  </tbody>
+</table>
+
+{% if sections and sections|length>0 %}
+<h2>Abschnitte</h2>
+<table class="table">
+  <thead><tr><th>SectionRole</th><th>Terminal</th></tr></thead>
+  <tbody>
+    {% for s in sections %}
+      <tr><td>{{ s.SectionRole }}</td><td>{{ s.TerminalRole }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if turnouts and turnouts|length>0 %}
+<h2>Weichen am Block</h2>
+<table class="table">
+  <thead><tr><th>Weiche</th><th>Name</th></tr></thead>
+  <tbody>
+    {% for t in turnouts %}
+      <tr><td>{{ t.TurnoutCode }}</td><td>{{ t.TurnoutName }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

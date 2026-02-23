@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Blocks</h1>
+
+<form method="get" action="/blocks" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: BlockCode">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/blocks/new">+ Neu</a>
+  <a class="button" href="/print/blocks">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead><tr><th>BlockCode</th><th>Name</th><th>Gleis</th><th>Aktion</th></tr></thead>
+  <tbody>
+  {% for b in rows %}
+    <tr>
+      <td><a href="/blocks/{{ b.BlockId }}">{{ b.BlockCode }}</a></td>
+      <td>{{ b.BlockName }}</td>
+      <td>{% if b.TrackCode %}{{ b.TrackCode }}{% if b.TrackName %} – {{ b.TrackName }}{% endif %}{% endif %}</td>
+      <td><a href="/blocks/{{ b.BlockId }}">Bearbeiten</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

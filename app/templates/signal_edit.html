@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Signal {% if s.SignalId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/signals?return_to={{ request.url.path }}">Import Signale</a>
+  <a class="button" href="/signals/new">Neuen Eintrag hinzufügen</a>
+{% if s.SignalId %}
+  <a class="button" href="/print/signals/{{ s.SignalId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/signals">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/signals/save" class="form">
+  <input type="hidden" name="signal_id" value="{{ s.SignalId if s.SignalId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>SignalCode</label>
+      <input name="signal_code" value="{{ s.SignalCode }}" placeholder="z.B. S01" required>
+
+      <label>Name</label>
+      <input name="signal_name" value="{{ s.SignalName }}" placeholder="z.B. Ausfahrsignal">
+
+      <label>Terminals (comma-separated)</label>
+      <input name="terminals" value="{{ s.Terminals }}" placeholder="HP0,HP1,HP2,COMMON">
+
+      <div class="hint">
+        Beispiel: HP0,HP1,HP2,COMMON (jede Lampe/LED separat + gemeinsamer Rückleiter).
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/signals">Zurück</a>
+  </div>
+</form>
+{% endblock %}

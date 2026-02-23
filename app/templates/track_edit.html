@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gleis {% if t.TrackId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/tracks?return_to={{ request.url.path }}">Import Gleise</a>
+  <a class="button" href="/tracks/new">Neuen Eintrag hinzufügen</a>
+{% if t.TrackId %}
+  <a class="button" href="/print/tracks/{{ t.TrackId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/tracks">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/tracks/save" class="form">
+  <input type="hidden" name="track_id" value="{{ t.TrackId if t.TrackId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>TrackCode</label>
+      <input name="track_code" value="{{ t.TrackCode }}" placeholder="z.B. G1" required>
+
+      <label>Name</label>
+      <input name="track_name" value="{{ t.TrackName }}" placeholder="z.B. Hauptgleis">
+
+      <label>Notiz</label>
+      <textarea name="note" rows="3" placeholder="optional">{{ t.Note }}</textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/tracks">Zurück</a>
+  </div>
+</form>
+{% endblock %}

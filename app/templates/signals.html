@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Signale</h1>
+
+<form method="get" action="/signals" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: SignalCode">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/signals/new">+ Neu</a>
+  <a class="button" href="/print/signals">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead><tr><th>SignalCode</th><th>Name</th><th>Aktion</th></tr></thead>
+  <tbody>
+  {% for s in rows %}
+    <tr>
+      <td><a href="/signals/{{ s.SignalId }}">{{ s.SignalCode }}</a></td>
+      <td>{{ s.SignalName }}</td>
+      <td><a href="/signals/{{ s.SignalId }}">Bearbeiten</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

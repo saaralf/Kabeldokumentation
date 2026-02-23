@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hersteller</h1>
+
+<form method="get" action="/manufacturers" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: Code/Name/Notiz">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/manufacturers/new">+ Neu</a>
+  <a class="button" href="/print/manufacturers">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Produkt</th>
+      <th>Website</th>
+      <th>Notiz</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in rows %}
+    <tr>
+      <td><a href="/manufacturers/{{ m.ManufacturerId }}">{{ m.ManufacturerCode }}</a></td>
+      <td>{{ m.ManufacturerName }}</td>
+      <td>{{ m.ProductDesignation }}</td>
+      <td>{{ m.Website }}</td>
+      <td>{{ m.Note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

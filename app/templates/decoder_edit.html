@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Decoder {% if d.DecoderId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/decoders?return_to={{ request.url.path }}">Import Decoder</a>
+  <a class="button" href="/decoders/new">Neuen Eintrag hinzufügen</a>
+{% if d.DecoderId %}
+  <a class="button" href="/print/decoders/{{ d.DecoderId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/decoders">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/decoders/save" class="form">
+  <input type="hidden" name="decoder_id" value="{{ d.DecoderId if d.DecoderId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>DecoderKind</label>
+      <select name="kind" required>
+        <option value="FUNCTION" {{ "selected" if d.DecoderKind=="FUNCTION" else "" }}>FUNCTION</option>
+        <option value="OCCUPANCY" {{ "selected" if d.DecoderKind=="OCCUPANCY" else "" }}>OCCUPANCY</option>
+      </select>
+
+      <label>SelectrixAddress (1..112)</label>
+      <input type="number" min="1" max="112" name="address" value="{{ d.SelectrixAddress }}" required>
+
+      <label>ChannelCount (1..64)</label>
+      <input type="number" min="1" max="64" name="channel_count" value="{{ d.ChannelCount }}" required>
+
+      <label>Name</label>
+      <input name="name" value="{{ d.Name }}" required>
+
+      <label>Hersteller</label>
+      <select name="manufacturer_id">
+        <option value="">—</option>
+        {% for m in manufacturers %}
+          <option value="{{ m.ManufacturerId }}" {{ "selected" if d.ManufacturerId==m.ManufacturerId else "" }}>
+            {{ m.Code }} – {{ m.Name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <div class="hint">
+        <a href="/manufacturers/new">+ Hersteller hinzufügen</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pins</h2>
+      <div class="hint">
+        Pins werden beim Speichern neu generiert:
+        <ul>
+          <li>Pin 0 = COMMON</li>
+          <li>FUNCTION: Pins 1..N = OUT</li>
+          <li>OCCUPANCY: Pins 1..N = IN</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/decoders">Zurück</a>
+  </div>
+</form>
+{% endblock %}

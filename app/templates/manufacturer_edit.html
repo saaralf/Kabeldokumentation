@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hersteller {% if m.ManufacturerId %}bearbeiten{% else %}neu{% endif %}</h1>
+
+
+<div class="actions">
+  <a class="button" href="/import/manufacturers?return_to={{ request.url.path }}">Import Hersteller</a>
+  <a class="button" href="/manufacturers/new">Neuen Eintrag hinzufügen</a>
+{% if m.ManufacturerId %}
+  <a class="button" href="/print/manufacturers/{{ m.ManufacturerId }}">Drucken</a>
+{% else %}
+  <a class="button" href="/print/manufacturers">Druckansicht</a>
+{% endif %}
+</div>
+
+{% if errors and errors|length > 0 %}
+  <div class="errors">
+    <b>Bitte korrigieren:</b>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" action="/manufacturers/save" class="form">
+  <input type="hidden" name="manufacturer_id" value="{{ m.ManufacturerId if m.ManufacturerId else '' }}">
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Stammdaten</h2>
+
+      <label>Code</label>
+      <input name="code" value="{{ m.ManufacturerCode }}" required>
+
+      <label>Name</label>
+      <input name="name" value="{{ m.ManufacturerName }}" required>
+
+      <label>Produktbezeichnung</label>
+      <input name="product" value="{{ m.ProductDesignation }}" placeholder="z.B. Decoder/Zubehör">
+
+<label>Website</label>
+      <input name="website" value="{{ m.Website }}">
+
+      <label>Notiz</label>
+      <input name="note" value="{{ m.Note }}">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Speichern</button>
+    <a class="button secondary" href="/manufacturers">Zurück</a>
+  </div>
+</form>
+{% endblock %}

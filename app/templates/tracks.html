@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gleise</h1>
+
+<form method="get" action="/tracks" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Suche: TrackCode/Name">
+  <button type="submit">Filtern</button>
+  <a class="button" href="/tracks/new">+ Neu</a>
+  <a class="button" href="/print/tracks">Druckansicht</a>
+</form>
+
+<table class="table">
+  <thead><tr><th>Code</th><th>Name</th><th>Notiz</th><th>Aktion</th></tr></thead>
+  <tbody>
+  {% for t in rows %}
+    <tr>
+      <td><a href="/tracks/{{ t.TrackId }}">{{ t.TrackCode }}</a></td>
+      <td>{{ t.TrackName }}</td>
+      <td>{{ t.Note }}</td>
+      <td><a href="/tracks/{{ t.TrackId }}">Bearbeiten</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

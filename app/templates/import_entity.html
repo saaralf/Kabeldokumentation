@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Import {{ label }}</h1>
+
+<div class="hint">
+  Du kannst (a) Demo/Seed importieren, (b) eine SQL-Datei aus <code>imports/{{ entity }}.sql</code> ausführen,
+  oder (c) eine CSV-Datei hochladen.
+</div>
+
+<div class="actions">
+  <form method="post" action="/import/{{ entity }}/seed" class="inline-form">
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <button type="submit" class="button">Seed Import {{ label }}</button>
+  </form>
+
+  <form method="post" action="/import/{{ entity }}/sql" class="inline-form">
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <button type="submit" class="button">SQL Import {{ label }}</button>
+  </form>
+
+  <a class="button" href="{{ return_to }}">Zurück</a>
+</div>
+
+<hr/>
+
+<h3>CSV Upload</h3>
+<form method="post" action="/import/{{ entity }}/csv" enctype="multipart/form-data" class="form">
+  <input type="hidden" name="return_to" value="{{ return_to }}">
+  <div class="row">
+    <input type="file" name="file" accept=".csv,text/csv" required>
+    <button type="submit" class="button">CSV Import {{ label }}</button>
+  </div>
+
+  <div class="hint">
+    Erwartete Spalten: <code>{{ columns }}</code><br/>
+    Trennzeichen: Komma oder Semikolon. Encoding: UTF-8.
+  </div>
+</form>
+{% endblock %}

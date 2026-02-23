@@ -1,0 +1,11 @@
+{% extends "print_base.html" %}
+{% block content %}
+<table class="table">
+  <thead><tr><th>Code</th><th>Name</th></tr></thead>
+  <tbody>
+  {% for t in items %}
+    <tr><td>{{ t.TurnoutCode }}</td><td>{{ t.TurnoutName }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
