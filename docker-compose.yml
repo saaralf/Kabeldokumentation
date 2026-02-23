@@ -1,0 +1,10 @@
+services:
+  rail-cable-ui:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - RAIL_DB_PATH=/data/rail.db
+      - RAIL_IMPORT_DIR=/data/imports
+    volumes:
+      - ./data:/data
